@@ -17,6 +17,14 @@ the branch back.
 
 A push that slips out cannot be undone locally — recovering means rewriting published history.
 
+### Branch: `dev` or a feature branch, never `main`
+
+All work happens on `dev` or a branch cut from it. `main` is read-only for agents: no commits, no
+merges, no rebases, no history edits on it. `main` advances only when a human promotes `dev`.
+
+Run `git branch --show-current` before committing. On `main`, switch to `dev` first; if the change is
+large enough to want its own branch, cut it from `dev` and name it for the change.
+
 ## Commands
 
 `gradlew` is committed without the executable bit (CI runs `chmod +x` for the same reason), so call
@@ -76,7 +84,7 @@ Three values must agree, and renaming any one of them is a repository-wide chang
 - `bash ./gradlew build` passes.
 - `git status` shows no unexpected changes under `src/generated/resources` — rerun `runData` and
   commit the diff instead of reverting it.
-- The work is committed locally and left unpushed, with the branch name in your summary so the
-  maintainer can review and push it.
+- The work is committed locally on `dev` or a feature branch and left unpushed, with the branch name
+  in your summary so the maintainer can review and push it.
 - New content is reachable in game: it is registered, has a model/texture or a datapack file, and
   `runClient` starts without a missing-resource warning in the log.
