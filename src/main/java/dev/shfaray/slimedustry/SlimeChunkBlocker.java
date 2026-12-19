@@ -1,6 +1,5 @@
 package dev.shfaray.slimedustry;
 
-import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.ChunkPos;
@@ -14,9 +13,9 @@ import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
  * Disables the vanilla slime chunk spawn rule: slimes no longer spawn naturally below
  * {@value #SLIME_CHUNK_MAX_Y} in chunks whose seed marks them as slime chunks.
  *
- * <p>Spawner, trial spawner, reinforcement and command spawns are untouched. Swamps are exempt
- * from the block and keep spawning slimes in slime chunks; their surface slimes use a separate
- * biome-based rule.
+ * <p>Spawner, trial spawner, reinforcement and command spawns are untouched. Biomes tagged
+ * {@code #slimedustry:allows_slime_chunk_spawns} (swamp and mangrove swamp by default) are exempt
+ * and keep spawning slimes in slime chunks.
  */
 @EventBusSubscriber(modid = Slimedustry.MODID)
 public final class SlimeChunkBlocker {
@@ -40,8 +39,8 @@ public final class SlimeChunkBlocker {
             return;
         }
 
-        // If biome is swamp allow slime chunk spawn
-        if (event.getLevel().getBiome(event.getPos()).is(BiomeTags.HAS_SWAMP_HUT)) {
+        // Swamps (including mangrove swamp) keep the vanilla slime chunk rule; the tag is datapack-extensible.
+        if (event.getLevel().getBiome(event.getPos()).is(SlimedustryTags.Biomes.ALLOWS_SLIME_CHUNK_SPAWNS)) {
             return;
         }
 
