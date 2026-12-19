@@ -15,6 +15,13 @@ public final class SlimedustryConfig {
                     "Outside those biomes every natural slime spawn is rejected, including slime chunks.")
             .define("disableSlimeChunkSpawns", true);
 
+    public static final ModConfigSpec.DoubleValue SLIME_SPAWN_WEIGHT_MULTIPLIER = BUILDER
+            .comment(
+                    "Multiplier for the slime spawn weight in the biomes tagged #slimedustry:allows_slime_chunk_spawns.",
+                    "1.0 keeps vanilla frequency, 2.0 makes slimes about twice as likely to be picked by the natural spawner.",
+                    "Takes effect after a world reload.")
+            .defineInRange("slimeSpawnWeightMultiplier", 2.0, 0.1, 10.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private SlimedustryConfig() {}
