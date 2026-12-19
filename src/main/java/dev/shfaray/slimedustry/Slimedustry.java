@@ -32,6 +32,7 @@ public class Slimedustry {
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public Slimedustry(IEventBus modEventBus, ModContainer modContainer) {
         BIOME_MODIFIER_SERIALIZERS.register(modEventBus);
+        SlimedustryItems.register(modEventBus);
         modContainer.registerConfig(ModConfig.Type.COMMON, SlimedustryConfig.SPEC);
     }
 }
