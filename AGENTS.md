@@ -86,5 +86,7 @@ Three values must agree, and renaming any one of them is a repository-wide chang
   commit the diff instead of reverting it.
 - The work is committed locally on `dev` or a feature branch and left unpushed, with the branch name
   in your summary so the maintainer can review and push it.
-- New content is reachable in game: it is registered, has a model/texture or a datapack file, and
-  `runClient` starts without a missing-resource warning in the log.
+- New content is registered and has a model/texture or a datapack file, but do not check it in game.
+- Never launch the game (`runClient`, `runServer`, `runGameTestServer`) to verify a change. In-game
+  verification is the maintainer's job: say what to check instead of testing it yourself. `runData`
+  is still fine when you need to generate resources.
