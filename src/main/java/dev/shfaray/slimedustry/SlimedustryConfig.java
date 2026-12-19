@@ -10,9 +10,9 @@ public final class SlimedustryConfig {
 
     public static final ModConfigSpec.BooleanValue DISABLE_SLIME_CHUNK_SPAWNS = BUILDER
             .comment(
-                    "Prevent natural slimes from spawning in slime chunks below Y=40.",
+                    "Restrict natural slime spawning to the biomes tagged #slimedustry:allows_slime_chunk_spawns (swamp and mangrove swamp by default).",
                     "Spawner, trial spawner, reinforcement and command spawns are unaffected.",
-                    "Biomes tagged #slimedustry:allows_slime_chunk_spawns (swamp and mangrove swamp by default) are exempt.")
+                    "Outside those biomes every natural slime spawn is rejected, including slime chunks.")
             .define("disableSlimeChunkSpawns", true);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
