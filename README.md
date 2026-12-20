@@ -1,25 +1,99 @@
+# Slimedustry
 
-Installation information
-=======
+[![Build](https://github.com/shfaray/Slimedustry/actions/workflows/build.yml/badge.svg)](https://github.com/shfaray/Slimedustry/actions/workflows/build.yml)
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+A small NeoForge mod that puts natural slime spawning under control: slimes stop appearing in
+underground slime chunks everywhere except swamp and mangrove swamp, where you can also make them
+more common. A Slime Slingshot is in the works.
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+Minecraft 1.21.1 · NeoForge 21.1.268+ · Java 21
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+## What it changes
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+Vanilla spawns slimes in two ways: the slime chunk rule below Y=40, and the swamp surface rule.
+With this mod the first rule only applies inside biomes tagged
+`#slimedustry:allows_slime_chunk_spawns` — swamp and mangrove swamp out of the box. Everywhere else
+natural slime spawns are rejected.
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+Things that keep working as in vanilla: monster spawners, trial spawners, reinforcement spawns,
+spawn eggs, `/summon` and any other non-natural spawn.
+
+By default slimes are also twice as likely to be picked by the natural spawner in those two biomes,
+so swamp slime farming gets easier instead of just moving.
+
+Both behaviours are configurable, and the biome whitelist is a tag — a datapack can add or remove
+biomes without touching the config.
+
+## Configuration
+
+`config/slimedustry-common.toml`, written on first launch:
+
+| Key | Default | Range | What it does |
+| --- | --- | --- | --- |
+| `disableSlimeChunkSpawns` | `true` | — | Restrict natural slimes to the tagged biomes. Turn off to get vanilla slime chunks back. |
+| `slimeSpawnWeightMultiplier` | `2.0` | `0.1` – `10.0` | Scales the slime spawn weight in the tagged biomes. `1.0` is vanilla frequency. |
+
+The multiplier is read when biome modifiers are applied, so it takes effect after a world reload.
+The spawn whitelist applies immediately.
+
+The tag lives at `data/slimedustry/tags/worldgen/biome/allows_slime_chunk_spawns.json` and is
+replaceable, so `#slimedustry:allows_slime_chunk_spawns` can be extended by a datapack with
+`{"replace": false, "values": [...]}`.
+
+## Installing
+
+1. Install [NeoForge](https://neoforged.net/) for Minecraft 1.21.1.
+2. Drop `slimedustry-<version>.jar` into the `mods` folder of your client or server.
+
+The mod is server-side logic only, so it works on a dedicated server without being installed on
+clients; players who do install it also need no extra resource pack.
+
+## Building
+
+The Gradle wrapper is committed without the executable bit, hence `bash`:
+
+```bash
+bash ./gradlew build
+```
+
+The jar lands in `build/libs/slimedustry-1.0.0.jar`. The first build downloads and decompiles
+NeoForge and takes several minutes; later builds are incremental. A newer local JDK is fine — the
+toolchain provisions Java 21 by itself.
+
+Other useful tasks:
+
+| Task | Purpose |
+| --- | --- |
+| `bash ./gradlew runClient` | Development client |
+| `bash ./gradlew runServer` | Development server (`--nogui`) |
+| `bash ./gradlew runData` | Regenerate `src/generated/resources` (lang files, item models) |
+| `bash ./gradlew runGameTestServer` | Run gametests in the `slimedustry` namespace |
+
+## Project layout
+
+| Path | What lives there |
+| --- | --- |
+| `Slimedustry.java` | `@Mod` entry point, `MODID`/`LOGGER`, registration of items, config and the biome modifier |
+| `SlimedustryConfig.java` | Common config spec |
+| `SlimeChunkBlocker.java` | Rejects natural slime spawns outside the tagged biomes |
+| `SlimeSpawnWeightModifier.java` | Biome modifier that scales the slime spawn weight |
+| `SlimedustryTags.java` | Tag keys |
+| `SlimedustryItems.java`, `SlimedustryCreativeTabs.java` | Item registration and creative tab placement |
+| `datagen/` | Data generators for language files and item models |
+| `src/generated/resources/` | Datagen output, committed to the repo |
+| `gradle.properties` | Versions and mod metadata, expanded into `neoforge.mods.toml` |
+| `AGENTS.md` | Build, layout and git rules for contributors and coding agents |
+
+Content is registered through `DeferredRegister` on the mod event bus, JSON is generated by the
+datagen providers rather than hand-written, and every registry name is namespaced with
+`Slimedustry.MODID`.
+
+## Status
+
+Early development. The slime spawning rules are in place; the Slime Slingshot is currently a plain
+item obtainable from the Combat creative tab, with no behaviour or recipe yet — both are planned.
+
+## License
+
+All Rights Reserved. The MDK scaffolding this project started from is covered by its own MIT
+license, kept in [TEMPLATE_LICENSE.txt](TEMPLATE_LICENSE.txt).
