@@ -97,6 +97,16 @@ datagen providers rather than hand-written, and every registry name is namespace
 Early development. The slime spawning rules are in place; the Slime Slingshot is currently a plain
 item obtainable from the Combat creative tab, with no behaviour or recipe yet — both are planned.
 
+## AI use
+
+Parts of the code, assets, documentation and commit history were produced by AI coding agents: they
+edit sources, generate models and language files, and write docs and commits. Everything that lands
+on `dev` or `main` is reviewed and pushed by the maintainer, who is answerable for what the
+repository contains.
+
+How the code was written does not change how it runs, but if AI-assisted development is a problem
+for you, don't use the mod.
+
 ## License
 
 All Rights Reserved. See [LICENSE](LICENSE) for the full terms: using an unmodified build of the
