@@ -99,5 +99,5 @@ item obtainable from the Combat creative tab, with no behaviour or recipe yet â€
 
 ## License
 
-All Rights Reserved. The MDK scaffolding this project started from is covered by its own MIT
-license, kept in [TEMPLATE_LICENSE.txt](TEMPLATE_LICENSE.txt).
+All Rights Reserved. See [LICENSE](LICENSE) for the full terms: using an unmodified build of the
+mod is fine, copying, modifying or redistributing it needs written permission.
