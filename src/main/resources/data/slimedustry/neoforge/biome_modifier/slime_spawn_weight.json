@@ -1,0 +1,4 @@
+{
+  "type": "slimedustry:slime_spawn_weight",
+  "biomes": "#slimedustry:allows_slime_chunk_spawns"
+}
