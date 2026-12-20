@@ -2,6 +2,8 @@
 
 [![Build](https://github.com/shfaray/Slimedustry/actions/workflows/build.yml/badge.svg)](https://github.com/shfaray/Slimedustry/actions/workflows/build.yml)
 
+**English** · [Русский](README.ru.md)
+
 A small NeoForge mod that puts natural slime spawning under control: slimes stop appearing in
 underground slime chunks everywhere except swamp and mangrove swamp, where you can also make them
 more common. A Slime Slingshot is in the works.
