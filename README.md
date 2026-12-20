@@ -10,6 +10,8 @@ more common. A Slime Slingshot is in the works.
 
 Minecraft 1.21.1 · NeoForge 21.1.268+ · Java 21
 
+<img src="docs/slime-slingshot.png" width="640" alt="The Slime Slingshot item lying on the grass in a village">
+
 ## What it changes
 
 Vanilla spawns slimes in two ways: the slime chunk rule below Y=40, and the swamp surface rule.
